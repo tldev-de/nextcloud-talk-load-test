@@ -1,0 +1,37 @@
+{
+  "name": "nextcloud-talk-load-test",
+  "version": "0.1.0",
+  "description": "Playwright-based load testing tool for Nextcloud Talk guest calls.",
+  "license": "ISC",
+  "author": "Tobias Dillig",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tldev-de/nextcloud-talk-load-test.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tldev-de/nextcloud-talk-load-test/issues"
+  },
+  "homepage": "https://github.com/tldev-de/nextcloud-talk-load-test#readme",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "smoke": "node testJoin.js",
+    "stress": "node stresstestNexcloud.js",
+    "postinstall": "playwright install chromium"
+  },
+  "keywords": [
+    "nextcloud",
+    "nextcloud-talk",
+    "playwright",
+    "stress-test",
+    "load-test",
+    "benchmark",
+    "webrtc"
+  ],
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "playwright": "^1.60.0"
+  }
+}
