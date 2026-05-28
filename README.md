@@ -87,6 +87,28 @@ CALL_URL=https://nc.example.com/call/abc123 ./start-headless.sh
 CALL_URL=https://nc.example.com/call/abc123 ./start-headless.sh testJoin.js
 ```
 
+## Docker
+
+A `Dockerfile` based on the official Playwright image (Chromium and all system deps preinstalled) is included.
+
+```bash
+docker build -t nextcloud-talk-load-test .
+
+# Stress test, config via --env-file:
+docker run --rm --shm-size=2g --env-file .env nextcloud-talk-load-test
+
+# Override individual vars at runtime:
+docker run --rm --shm-size=2g \
+  -e CALL_URL=https://nc.example.com/call/abc123 \
+  -e NUMBER_OF_USERS=25 \
+  nextcloud-talk-load-test
+
+# Run the smoke test instead of the stress test:
+docker run --rm --shm-size=2g --env-file .env nextcloud-talk-load-test testJoin.js
+```
+
+`--shm-size=2g` (or `--ipc=host`) prevents Chromium from crashing on the default 64 MB `/dev/shm`.
+
 ## How the join flow works
 
 Each guest:

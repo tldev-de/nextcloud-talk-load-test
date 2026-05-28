@@ -1,0 +1,13 @@
+node_modules
+.git
+.gitignore
+.idea
+.vscode
+.env
+.env.local
+*.log
+README.md
+LICENSE
+Dockerfile
+.dockerignore
+start-headless.sh
